@@ -1,5 +1,6 @@
 # Congreso NEXT UTXJ 2026
 ### Línea de tiempo interactiva de actividades
+https://rodolfo-hh.github.io/Practica_BDN_240836/Congreso%20NEXT/index.html
 
 ## Descripción del proyecto
 
