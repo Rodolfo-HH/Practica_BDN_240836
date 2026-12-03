@@ -22,3 +22,17 @@ Abre `index.html` y selecciona el diccionario HTML o el modelo ER. En la secció
 ## Inventario
 
 El respaldo contiene 25 tablas, 39 llaves foráneas, 31 vistas únicas, 72 triggers y no contiene procedimientos ni funciones. Los cinco casos tienen resultados verificables: 64, 22, 14, 23 y 17 filas respectivamente.
+
+## Registros nuevos documentados
+
+| Tabla | Total de registros |
+|---|---:|
+| `tb_orders` | 5 |
+| `tb_payment_transaction` | 18 |
+| `tb_products` | 7,000 |
+| `tb_user_addresses` | 7 |
+| `tbd_users_wishlist_products` | 5 |
+| `tbd_user_payment_methods` | 5 |
+| `tbd_order_items` | 21 |
+| `tbd_address_components` | 35 |
+| `tb_products_users_providers` | 7,000 |

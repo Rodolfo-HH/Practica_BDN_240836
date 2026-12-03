@@ -76,7 +76,7 @@ PK: `ID`
 
 ### `tb_orders`
 
-Filas incluidas en los INSERT del respaldo: **4**.
+Registros documentados tras la actualización: **5**.
 
 PK: `ID`
 Índices: uk_order_number(order_number) UNIQUE; fk_orders_user(user_ID)
@@ -94,7 +94,7 @@ PK: `ID`
 
 ### `tb_payment_transaction`
 
-Filas incluidas en los INSERT del respaldo: **15**.
+Registros documentados tras la actualización: **18**.
 
 PK: `ID`
 Índices: fk_payment_transaction(payment_ID)
@@ -156,7 +156,7 @@ PK: `person_ID`
 
 ### `tb_products`
 
-Filas incluidas en los INSERT del respaldo: **5019**.
+Registros documentados tras la actualización: **7000**.
 
 PK: `ID`
 Índices: SKU(SKU) UNIQUE
@@ -175,7 +175,7 @@ PK: `ID`
 
 ### `tb_products_users_providers`
 
-Filas incluidas en los INSERT del respaldo: **15**.
+Registros documentados tras la actualización: **7000**.
 
 PK: `user_ID, product_ID`
 Índices: fk_products2(product_ID)
@@ -255,7 +255,7 @@ PK: `ID`
 
 ### `tb_user_addresses`
 
-Filas incluidas en los INSERT del respaldo: **4**.
+Registros documentados tras la actualización: **7**.
 
 PK: `ID`
 Índices: idx_user_addresses(user_ID)
@@ -329,7 +329,7 @@ PK: `ID`
 
 ### `tbd_address_components`
 
-Filas incluidas en los INSERT del respaldo: **23**.
+Registros documentados tras la actualización: **35**.
 
 PK: `ID`
 Índices: uk_address_component(address_ID, ID) UNIQUE; idx_address_parent(address_ID, address_sup_ID)
@@ -380,7 +380,7 @@ CHECK: chk_cart_quantity: `(`quantity` > 0)`
 
 ### `tbd_order_items`
 
-Filas incluidas en los INSERT del respaldo: **0**.
+Registros documentados tras la actualización: **21**.
 
 PK: `ID`
 Índices: seller_order_ID(seller_order_ID); product_ID(product_ID); provider_ID(provider_ID)
@@ -432,7 +432,7 @@ PK: `return_ID, product_ID`
 
 ### `tbd_user_payment_methods`
 
-Filas incluidas en los INSERT del respaldo: **4**.
+Registros documentados tras la actualización: **5**.
 
 PK: `ID`
 Índices: uk_provider_method(provider, provider_method_ref) UNIQUE; user_ID(user_ID); payment_method_type_ID(payment_method_type_ID)
@@ -453,7 +453,7 @@ PK: `ID`
 
 ### `tbd_users_wishlist_products`
 
-Filas incluidas en los INSERT del respaldo: **0**.
+Registros documentados tras la actualización: **5**.
 
 PK: `user_ID, product_ID`
 Índices: fk_products3(product_ID)
