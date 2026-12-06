@@ -15,7 +15,7 @@
 
 - MySQL `ENUM`, `BIT(1)`, `TINYINT(1)`, `UNSIGNED`, `AUTO_INCREMENT`, `ON UPDATE CURRENT_TIMESTAMP`, columnas generadas y collations necesitan mapeo definido en PostgreSQL.
 - Vistas/rutinas dependen de `mysql.role_edges`; no son portables sin reemplazar la fuente de roles.
-- No hay triggers declarados. La auditoría SQL existente no acredita por sí sola captura automática de operaciones.
+- El respaldo declara 72 triggers de auditoría sobre 24 tablas que escriben en `tb_logs`; no cubren modificaciones de `tb_logs` y su equivalencia todavía debe probarse en PostgreSQL.
 - Algunas tablas de detalle relacionan cada columna de una clave compuesta por separado, con riesgo de aceptar combinaciones cruzadas.
 - Las colecciones Mongo, sus documentos, índices, validadores y logs no están descritos en el respaldo.
 
