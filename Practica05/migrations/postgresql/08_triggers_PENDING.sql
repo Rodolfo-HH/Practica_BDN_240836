@@ -1,0 +1,3 @@
+-- BLOCKED / COMMENT-ONLY. Do not execute.
+-- Bind the 72 PostgreSQL triggers only after 07 functions exist and pass CRUD audit checks.
+-- Also implement the separate MySQL ON UPDATE CURRENT_TIMESTAMP behavior for source columns that used it.

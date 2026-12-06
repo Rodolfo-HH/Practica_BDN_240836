@@ -1,0 +1,34 @@
+-- PREPARATION ONLY. Source non-unique KEY indexes; PK/UNIQUE indexes are created by constraints.
+BEGIN;
+CREATE INDEX ix_tb_buyer_orders_seller_id ON practica05_u3.tb_buyer_orders ("seller_ID");
+CREATE INDEX ix_tb_order_cancellations_fk_order_cancellations_payment ON practica05_u3.tb_order_cancellations ("payment_ID");
+CREATE INDEX ix_tb_order_cancellations_fk_order_cancellations_user ON practica05_u3.tb_order_cancellations ("requested_by_user_ID");
+CREATE INDEX ix_tb_orders_fk_orders_user ON practica05_u3.tb_orders ("user_ID");
+CREATE INDEX ix_tb_payment_transaction_fk_payment_transaction ON practica05_u3.tb_payment_transaction ("payment_ID");
+CREATE INDEX ix_tb_payments_fk_payments_user ON practica05_u3.tb_payments ("user_ID");
+CREATE INDEX ix_tb_payments_fk_payments_method_type ON practica05_u3.tb_payments ("payment_method_type_ID");
+CREATE INDEX ix_tb_payments_fk_payments_user_method ON practica05_u3.tb_payments ("user_payment_method_ID");
+CREATE INDEX ix_tb_products_users_providers_fk_products2 ON practica05_u3.tb_products_users_providers ("product_ID");
+CREATE INDEX ix_tb_refunds_fk_refunds_payment ON practica05_u3.tb_refunds ("payment_ID");
+CREATE INDEX ix_tb_refunds_fk_refunds_cancellation ON practica05_u3.tb_refunds ("cancellation_ID");
+CREATE INDEX ix_tb_refunds_fk_refunds_return ON practica05_u3.tb_refunds ("return_ID");
+CREATE INDEX ix_tb_returns_fk_returns_payment ON practica05_u3.tb_returns ("payment_ID");
+CREATE INDEX ix_tb_returns_fk_returns_product ON practica05_u3.tb_returns ("product_ID");
+CREATE INDEX ix_tb_returns_fk_returns_user ON practica05_u3.tb_returns ("user_ID");
+CREATE INDEX ix_tb_shipments_fk_shipments_payment ON practica05_u3.tb_shipments ("payment_ID");
+CREATE INDEX ix_tb_user_addresses_idx_user_addresses ON practica05_u3.tb_user_addresses ("user_ID");
+CREATE INDEX ix_tbc_categories_fk_superior_category ON practica05_u3.tbc_categories ("sup_id_category");
+CREATE INDEX ix_tbd_address_components_idx_address_parent ON practica05_u3.tbd_address_components ("address_ID", "address_sup_ID");
+CREATE INDEX ix_tbd_cancellation_items_fk_cancellation_items_product ON practica05_u3.tbd_cancellation_items ("product_ID");
+CREATE INDEX ix_tbd_carts_items_provider_id ON practica05_u3.tbd_carts_items ("provider_ID");
+CREATE INDEX ix_tbd_carts_items_product_id ON practica05_u3.tbd_carts_items ("product_ID");
+CREATE INDEX ix_tbd_order_items_seller_order_id ON practica05_u3.tbd_order_items ("seller_order_ID");
+CREATE INDEX ix_tbd_order_items_product_id ON practica05_u3.tbd_order_items ("product_ID");
+CREATE INDEX ix_tbd_order_items_provider_id ON practica05_u3.tbd_order_items ("provider_ID");
+CREATE INDEX ix_tbd_product_categories_fk_pc_category ON practica05_u3.tbd_product_categories ("category_Id");
+CREATE INDEX ix_tbd_return_items_fk_return_items_product ON practica05_u3.tbd_return_items ("product_ID");
+CREATE INDEX ix_tbd_user_payment_methods_user_id ON practica05_u3.tbd_user_payment_methods ("user_ID");
+CREATE INDEX ix_tbd_user_payment_methods_payment_method_type_id ON practica05_u3.tbd_user_payment_methods ("payment_method_type_ID");
+CREATE INDEX ix_tbd_users_wishlist_products_fk_products3 ON practica05_u3.tbd_users_wishlist_products ("product_ID");
+
+COMMIT;

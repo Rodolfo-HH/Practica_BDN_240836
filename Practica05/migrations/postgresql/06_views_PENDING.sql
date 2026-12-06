@@ -1,0 +1,34 @@
+-- BLOCKED / COMMENT-ONLY. Do not execute.
+-- 31 source views require per-definition PostgreSQL conversion and output comparison.
+-- Role-dependent views reference mysql.role_edges; no destination role mapping was supplied.
+-- vw_practica04_caso_1
+-- vw_practica04_caso_2
+-- vw_practica04_caso_3
+-- vw_practica04_caso_4
+-- vw_practica04_caso_5
+-- vw_total_products_by_category
+-- vw_trazabilidad_address_components
+-- vw_trazabilidad_buyer_orders
+-- vw_trazabilidad_cancellation_items
+-- vw_trazabilidad_cancellations
+-- vw_trazabilidad_cart_items
+-- vw_trazabilidad_carts
+-- vw_trazabilidad_categorias_productos
+-- vw_trazabilidad_categories
+-- vw_trazabilidad_order_cancellations
+-- vw_trazabilidad_order_items
+-- vw_trazabilidad_orders
+-- vw_trazabilidad_payment_method_types
+-- vw_trazabilidad_payment_transaction
+-- vw_trazabilidad_payments
+-- vw_trazabilidad_people
+-- vw_trazabilidad_productos
+-- vw_trazabilidad_products_users_providers
+-- vw_trazabilidad_refunds
+-- vw_trazabilidad_return_items
+-- vw_trazabilidad_returns
+-- vw_trazabilidad_shipments
+-- vw_trazabilidad_user_addresses
+-- vw_trazabilidad_user_payment_methods
+-- vw_trazabilidad_users_wishlist_products
+-- vw_trazabilidad_usuarios
