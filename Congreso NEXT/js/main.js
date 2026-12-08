@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const resumen = document.querySelector("#day-overview");
   const timeline = document.querySelector("#timeline");
   const actividades = Array.isArray(window.actividades) ? window.actividades : [];
+  const reflexiones = window.reflexiones || {};
   const dias = [...new Set(actividades.map((actividad) => actividad.dia))];
 
   if (!selector || !resumen || !timeline) return;
@@ -132,11 +133,36 @@ document.addEventListener("DOMContentLoaded", () => {
         const detalles = document.createElement("details");
         detalles.className = "activity-details";
         const sumario = document.createElement("summary");
-        sumario.textContent = "Acerca de esta actividad";
+        sumario.textContent = "Descripción de la actividad";
         const conclusion = document.createElement("p");
         conclusion.textContent = actividad.conclusion;
         detalles.append(sumario, conclusion);
         contenido.append(detalles);
+      }
+
+      const reflexion = reflexiones[actividad.id];
+      if (reflexion) {
+        const apartado = document.createElement("section");
+        apartado.className = "reflection-section";
+        apartado.setAttribute("aria-label", "Reflexión académica");
+        const encabezado = document.createElement("h4");
+        encabezado.textContent = "Reflexión académica";
+        apartado.append(encabezado);
+        [
+          ["Conclusiones", reflexion.conclusiones],
+          ["Puntos de interés", reflexion.puntosInteres],
+          ["Reto personal", reflexion.retoPersonal]
+        ].forEach(([etiqueta, texto]) => {
+          const bloque = document.createElement("div");
+          bloque.className = "reflection-item";
+          const tituloReflexion = document.createElement("h5");
+          tituloReflexion.textContent = etiqueta;
+          const parrafo = document.createElement("p");
+          parrafo.textContent = texto;
+          bloque.append(tituloReflexion, parrafo);
+          apartado.append(bloque);
+        });
+        contenido.append(apartado);
       }
 
       tarjeta.append(punto, tiempo, contenido);

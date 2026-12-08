@@ -1,0 +1,23 @@
+{
+  "$comment": "Propuesta de índices declarativa; no aplicada. Revisar unicidad y consultas con requisitos oficiales.",
+  "collections": {
+    "col_users_adress": [
+      { "key": { "user_id": 1, "sql_address_id": 1 }, "options": { "unique": true, "name": "uq_user_sql_address" } },
+      { "key": { "location": "2dsphere" }, "options": { "name": "ix_address_location_2dsphere", "conditional": "Crear solo si hay coordenadas y consultas geoespaciales requeridas." } }
+    ],
+    "col_products_reviews": [
+      { "key": { "product_id": 1, "status": 1, "created_at": -1 }, "options": { "name": "ix_reviews_product_status_created" } },
+      { "key": { "product_id": 1, "reviewer.user_id": 1 }, "options": { "name": "uq_review_product_reviewer_pending_decision", "unique": true, "conditional": "No crear hasta aprobar regla de una reseña por usuario y producto; omitir si se permiten reseñas anónimas o múltiples." } }
+    ],
+    "col_shipment_tracking": [
+      { "key": { "shipment_id": 1 }, "options": { "unique": true, "name": "uq_tracking_shipment" } },
+      { "key": { "tracking_number": 1, "events.occurred_at": -1 }, "options": { "name": "ix_tracking_number_event_time" } }
+    ],
+    "col_logs": [
+      { "key": { "occurred_at": -1 }, "options": { "name": "ix_logs_occurred_at" } },
+      { "key": { "correlation_id": 1 }, "options": { "name": "ix_logs_correlation" } },
+      { "key": { "source": 1, "event_type": 1, "occurred_at": -1 }, "options": { "name": "ix_logs_source_type_time" } }
+    ]
+  },
+  "retention": "No TTL index proposed until a retention policy is approved."
+}

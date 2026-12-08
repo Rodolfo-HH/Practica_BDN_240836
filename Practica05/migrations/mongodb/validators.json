@@ -1,0 +1,126 @@
+{
+  "$comment": "Especificaciones declarativas; validar y aprobar antes de usar en MongoDB. No se han aplicado.",
+  "collections": {
+    "col_users_adress": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["_id", "user_id", "sql_address_id", "label", "schema_version"],
+        "properties": {
+          "_id": { "bsonType": "objectId" },
+          "user_id": { "bsonType": "long", "minimum": 0 },
+          "sql_address_id": { "bsonType": "long", "minimum": 0 },
+          "label": { "bsonType": "string" },
+          "recipient": {
+            "bsonType": "object",
+            "properties": { "name": { "bsonType": "string" }, "phone": { "bsonType": "string" } }
+          },
+          "delivery_instructions": { "bsonType": "string" },
+          "address": {
+            "bsonType": "object",
+            "properties": {
+              "formatted": { "bsonType": "string" },
+              "components": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "object",
+                  "required": ["type", "value"],
+                  "properties": {
+                    "type": { "bsonType": "string" },
+                    "value": { "bsonType": "string" },
+                    "parent_sql_component_id": { "bsonType": "long", "minimum": 0 }
+                  }
+                }
+              }
+            }
+          },
+          "location": {
+            "bsonType": "object",
+            "required": ["type", "coordinates"],
+            "properties": {
+              "type": { "enum": ["Point"] },
+              "coordinates": { "bsonType": "array", "items": { "bsonType": "double" }, "minItems": 2, "maxItems": 2 }
+            }
+          },
+          "is_default": { "bsonType": "bool" },
+          "source_updated_at": { "bsonType": "date" },
+          "schema_version": { "bsonType": "int", "minimum": 1 }
+        }
+      }
+    },
+    "col_products_reviews": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["_id", "product_id", "rating", "body", "created_at", "schema_version"],
+        "properties": {
+          "_id": { "bsonType": "objectId" },
+          "product_id": { "bsonType": "long", "minimum": 0 },
+          "reviewer": {
+            "bsonType": "object",
+            "properties": { "user_id": { "bsonType": "long", "minimum": 0 }, "display_name": { "bsonType": "string" } }
+          },
+          "rating": { "bsonType": "int" },
+          "title": { "bsonType": "string" },
+          "body": { "bsonType": "string" },
+          "status": { "bsonType": "string" },
+          "created_at": { "bsonType": "date" },
+          "updated_at": { "bsonType": "date" },
+          "schema_version": { "bsonType": "int", "minimum": 1 }
+        }
+      }
+    },
+    "col_shipment_tracking": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["_id", "shipment_id", "schema_version"],
+        "properties": {
+          "_id": { "bsonType": "objectId" },
+          "shipment_id": { "bsonType": "long", "minimum": 0 },
+          "sql_payment_id": { "bsonType": "long", "minimum": 0 },
+          "carrier": { "bsonType": "string" },
+          "tracking_number": { "bsonType": "string" },
+          "events": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "required": ["event_id", "status", "occurred_at", "source"],
+              "properties": {
+                "event_id": { "bsonType": "string" },
+                "status": { "bsonType": "string" },
+                "occurred_at": { "bsonType": "date" },
+                "location": { "bsonType": "object" },
+                "description": { "bsonType": "string" },
+                "source": { "bsonType": "string" }
+              }
+            }
+          },
+          "last_synced_at": { "bsonType": "date" },
+          "schema_version": { "bsonType": "int", "minimum": 1 }
+        }
+      }
+    },
+    "col_logs": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["_id", "occurred_at", "source", "event_type", "outcome", "schema_version"],
+        "properties": {
+          "_id": { "bsonType": "objectId" },
+          "occurred_at": { "bsonType": "date" },
+          "source": { "enum": ["mongodb", "sync_worker", "application"] },
+          "event_type": { "bsonType": "string" },
+          "actor": {
+            "bsonType": "object",
+            "properties": { "type": { "bsonType": "string" }, "id": { "bsonType": "string" } }
+          },
+          "entity": {
+            "bsonType": "object",
+            "properties": { "type": { "bsonType": "string" }, "id": { "bsonType": "string" } }
+          },
+          "correlation_id": { "bsonType": "string" },
+          "outcome": { "bsonType": "string" },
+          "details": { "bsonType": "object" },
+          "schema_version": { "bsonType": "int", "minimum": 1 }
+        }
+      }
+    }
+  }
+}
